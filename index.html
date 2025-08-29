@@ -234,9 +234,61 @@
             border: 1px solid rgba(255, 192, 203, 0.3);
             margin: 10px 0;
         }
+
+        /* Language Switch System */
+        .language-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: rgba(255, 105, 180, 0.9);
+            border: none;
+            border-radius: 25px;
+            padding: 10px 20px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 105, 180, 0.3);
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .language-toggle:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 105, 180, 0.5);
+            background: rgba(255, 20, 147, 0.9);
+        }
+
+        /* Language system - hide by default */
+        .lang-en {
+            display: none;
+        }
+
+        /* Show English when body has english class */
+        body.english .lang-fr {
+            display: none;
+        }
+
+        body.english .lang-en {
+            display: block;
+        }
+
+        body.english .lang-en.inline {
+            display: inline;
+        }
+
+        .lang-fr.inline, .lang-en.inline {
+            display: inline;
+        }
     </style>
 </head>
 <body>
+    <!-- Language Toggle Button -->
+    <button class="language-toggle" onclick="toggleLanguage()">
+        <span class="lang-fr">🇬🇧 English</span>
+        <span class="lang-en">🇫🇷 Français</span>
+    </button>
+
     <!-- Décorations kawaii flottantes -->
     <div class="kawaii-decoration kawaii-1">✨</div>
     <div class="kawaii-decoration kawaii-2">🌸</div>
@@ -245,18 +297,34 @@
 
     <div class="container">
         <header>
-            <h1>🎨 Projet Pixel Art Anieshka</h1>
-            <p class="subtitle">Rejoignez-nous pour créer cette magnifique œuvre ensemble ! (≧◡≦)</p>
+            <h1>
+                <span class="lang-fr">🎨 Projet Pixel Art Anieshka</span>
+                <span class="lang-en">🎨 Anieshka Pixel Art Project</span>
+            </h1>
+            <p class="subtitle">
+                <span class="lang-fr">Rejoignez-nous pour créer cette magnifique œuvre ensemble ! (≧◡≦)</span>
+                <span class="lang-en">Join us to create this beautiful artwork together! (≧◡≦)</span>
+            </p>
         </header>
 
         <div class="grid">
             <div class="card full-width">
-                <h2><span class="emoji">🖼️</span> Notre Objectif</h2>
+                <h2>
+                    <span class="emoji">🖼️</span> 
+                    <span class="lang-fr">Notre Objectif</span>
+                    <span class="lang-en">Our Goal</span>
+                </h2>
                 <img src="converted_IMG_9063_3.png" alt="Artwork à reproduire" class="preview-image">
-                <p>Nous créons cette superbe illustration d'Anieshka sur wplace.live ! C'est un projet communautaire qui nécessite l'aide de nombreux artistes.</p>
+                <p>
+                    <span class="lang-fr">Nous créons cette superbe illustration d'Anieshka sur wplace.live ! C'est un projet communautaire qui nécessite l'aide de nombreux artistes.</span>
+                    <span class="lang-en">We're creating this amazing illustration of Anieshka on wplace.live! This is a community project that needs help from many artists.</span>
+                </p>
                 
                 <div class="coordinates">
-                    <strong>📍 Coordonnées Blue Marble :</strong><br>
+                    <strong>
+                        <span class="lang-fr">📍 Coordonnées Blue Marble :</span>
+                        <span class="lang-en">📍 Blue Marble Coordinates:</span>
+                    </strong><br>
                     <code>Tl X: 1117</code><br>
                     <code>Tl Y: 731</code><br>
                     <code>Px X: 244</code><br>
@@ -265,14 +333,33 @@
             </div>
 
             <div class="card">
-                <h2><span class="emoji">🔧</span> Installation Blue Marble</h2>
-                <p>Blue Marble est un plugin essentiel pour placer précisément vos pixels !</p>
+                <h2>
+                    <span class="emoji">🔧</span> 
+                    <span class="lang-fr">Installation Blue Marble</span>
+                    <span class="lang-en">Blue Marble Setup</span>
+                </h2>
+                <p>
+                    <span class="lang-fr">Blue Marble est un plugin essentiel pour placer précisément vos pixels !</span>
+                    <span class="lang-en">Blue Marble is an essential plugin to precisely place your pixels!</span>
+                </p>
                 
                 <ol class="steps">
-                    <li>Installez <strong>TamperMonkey</strong> sur votre navigateur</li>
-                    <li>Cliquez sur le lien Blue Marble ci-dessous</li>
-                    <li>Confirmez l'installation du script</li>
-                    <li>Allez sur wplace.live - Blue Marble sera actif !</li>
+                    <li>
+                        <span class="lang-fr">Installez <strong>TamperMonkey</strong> sur votre navigateur</span>
+                        <span class="lang-en">Install <strong>TamperMonkey</strong> on your browser</span>
+                    </li>
+                    <li>
+                        <span class="lang-fr">Cliquez sur le lien Blue Marble ci-dessous</span>
+                        <span class="lang-en">Click on the Blue Marble link below</span>
+                    </li>
+                    <li>
+                        <span class="lang-fr">Confirmez l'installation du script</span>
+                        <span class="lang-en">Confirm the script installation</span>
+                    </li>
+                    <li>
+                        <span class="lang-fr">Allez sur wplace.live - Blue Marble sera actif !</span>
+                        <span class="lang-en">Go to wplace.live - Blue Marble will be active!</span>
+                    </li>
                 </ol>
 
                 <div style="text-align: center; margin: 20px 0; display: flex; justify-content: between">
@@ -285,19 +372,39 @@
                 </div>
 
                 <a href="https://bluemarblewplace.com/BlueMarble.user.js" class="button" target="_blank" style="display: block; text-align: center; margin: 20px auto; max-width: 250px;">
-                    📥 Installer Blue Marble
+                    <span class="lang-fr">📥 Installer Blue Marble</span>
+                    <span class="lang-en">📥 Install Blue Marble</span>
                 </a>
             </div>
 
             <div class="card">
-                <h2><span class="emoji">📋</span> Comment Utiliser</h2>
+                <h2>
+                    <span class="emoji">📋</span> 
+                    <span class="lang-fr">Comment Utiliser</span>
+                    <span class="lang-en">How to Use</span>
+                </h2>
                 
                 <ol class="steps">
-                    <li>Ouvrez wplace.live avec Blue Marble installé</li>
-                    <li>Naviguez vers les coordonnées indiquées</li>
-                    <li>Uploadez l'image template dans Blue Marble</li>
-                    <li>Suivez le guide de couleurs pour placer vos pixels</li>
-                    <li>Coordonnez-vous avec l'équipe via l'iframe ci-dessous</li>
+                    <li>
+                        <span class="lang-fr">Ouvrez wplace.live avec Blue Marble installé</span>
+                        <span class="lang-en">Open wplace.live with Blue Marble installed</span>
+                    </li>
+                    <li>
+                        <span class="lang-fr">Naviguez vers les coordonnées indiquées</span>
+                        <span class="lang-en">Navigate to the indicated coordinates</span>
+                    </li>
+                    <li>
+                        <span class="lang-fr">Uploadez l'image template dans Blue Marble</span>
+                        <span class="lang-en">Upload the template image in Blue Marble</span>
+                    </li>
+                    <li>
+                        <span class="lang-fr">Suivez le guide de couleurs pour placer vos pixels</span>
+                        <span class="lang-en">Follow the color guide to place your pixels</span>
+                    </li>
+                    <li>
+                        <span class="lang-fr">Coordonnez-vous avec l'équipe via l'iframe ci-dessous</span>
+                        <span class="lang-en">Coordinate with the team via the iframe below</span>
+                    </li>
                 </ol>
             </div>
 
@@ -306,8 +413,15 @@
         <!-- Visualiseur wplace intégré -->
         <div class="iframe-container">
             <div class="card">
-                <h2><span class="emoji">🌍</span> Visualiseur en Temps Réel</h2>
-                <p>Surveillez l'avancement du projet et aidez là où c'est nécessaire :</p>
+                <h2>
+                    <span class="emoji">🌍</span> 
+                    <span class="lang-fr">Visualiseur en Temps Réel</span>
+                    <span class="lang-en">Real-Time Viewer</span>
+                </h2>
+                <p>
+                    <span class="lang-fr">Surveillez l'avancement du projet et aidez là où c'est nécessaire :</span>
+                    <span class="lang-en">Monitor the project progress and help where needed:</span>
+                </p>
                 
                 <iframe 
                     src="https://wplace.live/?lat=45.594422584768786&lng=16.442138340527315&zoom=12.419120172509505" 
@@ -319,17 +433,70 @@
                 </iframe>
                 
                 <p style="margin-top: 15px; text-align: center; font-size: 0.9rem; color: #ffc0cb;">
-                    🔄 Actualisez cette page pour voir les dernières modifications en temps réel
+                    <span class="lang-fr">🔄 Actualisez cette page pour voir les dernières modifications en temps réel</span>
+                    <span class="lang-en">🔄 Refresh this page to see the latest changes in real-time</span>
                 </p>
             </div>
         </div>
 
         <footer style="text-align: center; margin-top: 40px; padding: 20px; opacity: 0.8;">
-            <p>Créé avec ❤️ pour la communauté wplace | Projet Ana Place</p>
+            <p>
+                <span class="lang-fr">Créé avec ❤️ pour la communauté wplace | Projet Ana Place</span>
+                <span class="lang-en">Made with ❤️ for the wplace community | Ana Place Project</span>
+            </p>
             <p style="font-size: 0.9rem; margin-top: 10px;">
-                Rappel : Respectez les autres artistes et amusez-vous bien ! (◕‿◕)♡
+                <span class="lang-fr">Rappel : Respectez les autres artistes et amusez-vous bien ! (◕‿◕)♡</span>
+                <span class="lang-en">Remember: Respect other artists and have fun! (◕‿◕)♡</span>
             </p>
         </footer>
     </div>
+
+    <script>
+        function toggleLanguage() {
+            const body = document.body;
+            const isEnglish = body.classList.contains('english');
+            
+            if (isEnglish) {
+                body.classList.remove('english');
+                localStorage.setItem('language', 'fr');
+            } else {
+                body.classList.add('english');
+                localStorage.setItem('language', 'en');
+            }
+        }
+
+        function detectBrowserLanguage() {
+            // Get browser language preference
+            const browserLang = navigator.language || navigator.languages[0] || 'en';
+            
+            // Check if it's French
+            if (browserLang.toLowerCase().startsWith('fr')) {
+                return 'fr';
+            }
+            
+            // Default to English for all other languages
+            return 'en';
+        }
+
+        // Load language preference on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedLanguage = localStorage.getItem('language');
+            let targetLanguage;
+            
+            if (savedLanguage) {
+                // Use saved preference if exists
+                targetLanguage = savedLanguage;
+            } else {
+                // Detect browser language and save it
+                targetLanguage = detectBrowserLanguage();
+                localStorage.setItem('language', targetLanguage);
+            }
+            
+            // Apply language
+            if (targetLanguage === 'en') {
+                document.body.classList.add('english');
+            }
+        });
+    </script>
 </body>
 </html>
