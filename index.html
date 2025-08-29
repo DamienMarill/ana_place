@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutoriel - Projet Pixel Art Anieshka</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 25%, #0f3460 50%, #533483 75%, #7209b7 100%);
+            min-height: 100vh;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 192, 203, 0.3);
+            box-shadow: 0 8px 32px rgba(255, 192, 203, 0.2);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(45deg, #ff69b4, #ff1493, #dc143c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #ffc0cb;
+            font-weight: 300;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .card.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 25px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 192, 203, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(255, 192, 203, 0.3);
+        }
+
+        .card h2 {
+            color: #ff69b4;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .emoji {
+            font-size: 1.8rem;
+        }
+
+        .preview-image {
+            width: 100%;
+            max-width: 1500px;
+            border-radius: 10px;
+            border: 3px solid #ff69b4;
+            box-shadow: 0 4px 20px rgba(255, 105, 180, 0.4);
+            margin: 20px auto;
+            display: block;
+        }
+
+        .coordinates {
+            background: rgba(220, 20, 60, 0.2);
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid #dc143c;
+            font-family: 'Courier New', monospace;
+            margin: 15px 0;
+        }
+
+        .coordinates strong {
+            color: #ff69b4;
+        }
+
+        .button {
+            display: inline-block;
+            background: linear-gradient(45deg, #ff69b4, #ff1493);
+            color: white;
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 105, 180, 0.3);
+            margin: 10px 5px;
+        }
+
+        .button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 105, 180, 0.5);
+            background: linear-gradient(45deg, #ff1493, #dc143c);
+        }
+
+        .steps {
+            list-style: none;
+            counter-reset: step-counter;
+        }
+
+        .steps li {
+            counter-increment: step-counter;
+            margin: 15px 0;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            border-left: 4px solid #ff69b4;
+            position: relative;
+        }
+
+        .steps li::before {
+            content: counter(step-counter);
+            position: absolute;
+            left: -15px;
+            top: 15px;
+            background: #ff69b4;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .iframe-container {
+            grid-column: 1 / -1;
+            margin: 30px 0;
+        }
+
+        .wplace-viewer {
+            width: 100%;
+            height: 600px;
+            border: 3px solid #ff69b4;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px rgba(255, 105, 180, 0.3);
+        }
+
+        .warning {
+            background: rgba(255, 165, 0, 0.2);
+            border: 2px solid #ffa500;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 20px 0;
+            color: #fff;
+        }
+
+        .warning h3 {
+            color: #ffa500;
+            margin-bottom: 10px;
+        }
+
+        .kawaii-decoration {
+            position: fixed;
+            font-size: 2rem;
+            opacity: 0.3;
+            animation: float 6s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        .kawaii-1 { top: 10%; left: 5%; animation-delay: 0s; }
+        .kawaii-2 { top: 20%; right: 10%; animation-delay: 2s; }
+        .kawaii-3 { bottom: 30%; left: 8%; animation-delay: 4s; }
+        .kawaii-4 { bottom: 15%; right: 5%; animation-delay: 1s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @media (max-width: 768px) {
+            .grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .container {
+                padding: 15px;
+            }
+        }
+
+        .highlight-code {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 10px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            border: 1px solid rgba(255, 192, 203, 0.3);
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Décorations kawaii flottantes -->
+    <div class="kawaii-decoration kawaii-1">✨</div>
+    <div class="kawaii-decoration kawaii-2">🌸</div>
+    <div class="kawaii-decoration kawaii-3">💖</div>
+    <div class="kawaii-decoration kawaii-4">⭐</div>
+
+    <div class="container">
+        <header>
+            <h1>🎨 Projet Pixel Art Anieshka</h1>
+            <p class="subtitle">Rejoignez-nous pour créer cette magnifique œuvre ensemble ! (≧◡≦)</p>
+        </header>
+
+        <div class="grid">
+            <div class="card full-width">
+                <h2><span class="emoji">🖼️</span> Notre Objectif</h2>
+                <img src="converted_IMG_9063_3.png" alt="Artwork à reproduire" class="preview-image">
+                <p>Nous créons cette superbe illustration d'Anieshka sur wplace.live ! C'est un projet communautaire qui nécessite l'aide de nombreux artistes.</p>
+                
+                <div class="coordinates">
+                    <strong>📍 Coordonnées Blue Marble :</strong><br>
+                    <code>Tl X: 1117</code><br>
+                    <code>Tl Y: 731</code><br>
+                    <code>Px X: 244</code><br>
+                    <code>Px Y: 723</code>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2><span class="emoji">🔧</span> Installation Blue Marble</h2>
+                <p>Blue Marble est un plugin essentiel pour placer précisément vos pixels !</p>
+                
+                <ol class="steps">
+                    <li>Installez <strong>TamperMonkey</strong> sur votre navigateur</li>
+                    <li>Cliquez sur le lien Blue Marble ci-dessous</li>
+                    <li>Confirmez l'installation du script</li>
+                    <li>Allez sur wplace.live - Blue Marble sera actif !</li>
+                </ol>
+
+                <div style="text-align: center; margin: 20px 0; display: flex; justify-content: between">
+                    <a href="https://chromewebstore.google.com/detail/tampermonkey/dhdgffkkebhmkfjojejmpbldmpobfkfo" class="button" target="_blank">
+                        🔧 TamperMonkey Chrome
+                    </a>
+                    <a href="https://addons.mozilla.org/fr/firefox/addon/tampermonkey/" class="button" target="_blank">
+                        🦊 TamperMonkey Firefox
+                    </a>
+                </div>
+
+                <a href="https://bluemarblewplace.com/BlueMarble.user.js" class="button" target="_blank" style="display: block; text-align: center; margin: 20px auto; max-width: 250px;">
+                    📥 Installer Blue Marble
+                </a>
+            </div>
+
+            <div class="card">
+                <h2><span class="emoji">📋</span> Comment Utiliser</h2>
+                
+                <ol class="steps">
+                    <li>Ouvrez wplace.live avec Blue Marble installé</li>
+                    <li>Naviguez vers les coordonnées indiquées</li>
+                    <li>Uploadez l'image template dans Blue Marble</li>
+                    <li>Suivez le guide de couleurs pour placer vos pixels</li>
+                    <li>Coordonnez-vous avec l'équipe via l'iframe ci-dessous</li>
+                </ol>
+            </div>
+
+        </div>
+
+        <!-- Visualiseur wplace intégré -->
+        <div class="iframe-container">
+            <div class="card">
+                <h2><span class="emoji">🌍</span> Visualiseur en Temps Réel</h2>
+                <p>Surveillez l'avancement du projet et aidez là où c'est nécessaire :</p>
+                
+                <iframe 
+                    src="https://wplace.live/?lat=45.594422584768786&lng=16.442138340527315&zoom=12.419120172509505" 
+                    class="wplace-viewer"
+                    title="Visualiseur wplace.live - Projet Ana Place"
+                    frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen>
+                </iframe>
+                
+                <p style="margin-top: 15px; text-align: center; font-size: 0.9rem; color: #ffc0cb;">
+                    🔄 Actualisez cette page pour voir les dernières modifications en temps réel
+                </p>
+            </div>
+        </div>
+
+        <footer style="text-align: center; margin-top: 40px; padding: 20px; opacity: 0.8;">
+            <p>Créé avec ❤️ pour la communauté wplace | Projet Ana Place</p>
+            <p style="font-size: 0.9rem; margin-top: 10px;">
+                Rappel : Respectez les autres artistes et amusez-vous bien ! (◕‿◕)♡
+            </p>
+        </footer>
+    </div>
+</body>
+</html>
